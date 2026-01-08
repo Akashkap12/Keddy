@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin - Keddy EdTech</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="chat-container">
+    <h3>Admin Dashboard</h3>
+    <div id="dashboard"></div>
+    <h4>Manage FAQs</h4>
+    <div id="faqs"></div>
+  </div>
+  <script>
+    async function load() {
+      const d = await fetch('/api/admin/dashboard').then(r=>r.json());
+      document.getElementById('dashboard').innerText = 'Total conversations: ' + d.totalConversations + '\nEscalated: ' + d.escalatedConversations;
+      const faqs = await fetch('/api/admin/faqs').then(r=>r.json());
+      document.getElementById('faqs').innerText = JSON.stringify(faqs, null, 2);
+    }
+    load();
+  </script>
+</body>
+</html>
